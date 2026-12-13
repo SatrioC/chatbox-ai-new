@@ -8,7 +8,10 @@ from datetime import date, datetime
 from google.genai import types
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BASE_DIR, "data")
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+SEED_DATA_DIR = os.path.join(BASE_DIR, "data")
+# Di Vercel folder project bersifat read-only, jadi penyimpanan tulis diarahkan ke /tmp
+DATA_DIR = "/tmp/chatbox_data" if IS_VERCEL else SEED_DATA_DIR
 DATASET_FILE = os.path.join(DATA_DIR, "eval_dataset.json")
 RESULTS_FILE = os.path.join(DATA_DIR, "eval_results.json")
 FEEDBACK_FILE = os.path.join(DATA_DIR, "feedback_log.json")
@@ -191,17 +194,23 @@ def hitung_metrik(daftar_pasangan):
 # ==============================================================================
 
 def load_dataset():
-    if not os.path.exists(DATASET_FILE):
+    path = DATASET_FILE
+    if not os.path.exists(path) and IS_VERCEL:
+        path = os.path.join(SEED_DATA_DIR, "eval_dataset.json")
+    if not os.path.exists(path):
         return []
-    with open(DATASET_FILE, "r", encoding="utf-8") as f:
+    with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
 def load_saved_results():
-    if not os.path.exists(RESULTS_FILE):
+    path = RESULTS_FILE
+    if not os.path.exists(path) and IS_VERCEL:
+        path = os.path.join(SEED_DATA_DIR, "eval_results.json")
+    if not os.path.exists(path):
         return {"models": {}, "updated_at": None}
     try:
-        with open(RESULTS_FILE, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
             if isinstance(data, dict) and "models" in data:
                 return data
@@ -311,8 +320,11 @@ def jalankan_evaluasi(client, nama_model, system_prompt, fungsi_search, limit=No
     if limit and limit > 0:
         dataset = dataset[:limit]
 
-    # Jeda antar soal agar tidak menabrak batas request per menit (Free Tier: 5 RPM / 15 RPM)
-    jeda_detik = 12 if "hydrogen" in nama_model else 4
+    # Jeda antar soal agar tidak menabrak batas request per menit (di Vercel dipersingkat agar tidak timeout)
+    if IS_VERCEL:
+        jeda_detik = 1
+    else:
+        jeda_detik = 12 if "hydrogen" in nama_model else 4
 
     hasil_kasus = []
     pasangan_guardrail = []

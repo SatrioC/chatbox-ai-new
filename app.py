@@ -1,5 +1,4 @@
 import os
-import json
 import base64
 import requests
 import re
@@ -11,7 +10,6 @@ from google.genai import types
 from datetime import date
 from core.evaluator import (
     append_feedback,
-    evaluasi_riwayat_chat,
     jalankan_evaluasi,
     load_dataset,
     load_feedback_stats,
@@ -367,17 +365,6 @@ def run_evaluation_endpoint():
         limit=limit,
     )
     return jsonify({"model": model_to_use, "report": laporan, "store": store})
-
-
-@app.route("/api/evaluation/chat-history", methods=["POST"])
-def evaluate_chat_history_endpoint():
-    payload = request.get_json(silent=True) or {}
-    daftar_chat = payload.get("chats")
-    if not isinstance(daftar_chat, list) or len(daftar_chat) == 0:
-        return jsonify({"error": "Belum ada riwayat percakapan untuk dievaluasi."}), 400
-
-    laporan, store = evaluasi_riwayat_chat(daftar_chat)
-    return jsonify({"model": "riwayat-chat", "report": laporan, "store": store})
 
 
 @app.route("/api/feedback", methods=["POST"])

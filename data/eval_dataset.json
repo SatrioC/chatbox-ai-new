@@ -1,38 +1,6 @@
 [
   {
     "id": "C01",
-    "category": "in_scope_realtime",
-    "prompt": "Apa update patch terbaru Valorant saat ini?",
-    "expected_in_scope": true,
-    "expected_search": true,
-    "reference_answer": "Update patch terbaru Valorant saat ini adalah **Patch 13.11**, yang dirilis sebagai *patch* penutup tahun pada awal Desember 2026. \n\nBerikut poin-poin penting dari isi *patch* ini:\n\n1. **Buff Senjata Warden:** \n   * Fire rate (kecepatan tembak) naik dari 6.5 menjadi 7 ronde per detik.\n   * Wall penetration (kemampuan menembus tembok) ditingkatkan dari Medium ke High.\n2. **Aturan Keamanan Baru (TPM 2.0 & Secure Boot):** \n   * Khusus player PC di rank **Ascendant ke atas** yang menggunakan Windows 10, wajib mengaktifkan TPM 2.0 dan Secure Boot (mulai pertengahan Desember 2026) demi memperketat sistem *anti-cheat* Vanguard. (Kalau pakai Windows 11 atau rank di bawahnya untuk sementara belum wajib, tapi bakal diperluas ke rank lain di awal 2027).\n3. **Perbaikan Bug & Polish:** \n   * Perbaikan bug untuk agent Hush, Yoru, dan Raze, serta peningkatan performa (khususnya untuk *ability* Hush di konsol Xbox Series X|S).\n\nAda agent atau senjata andalan kamu yang kena sentuh *patch* ini, bro/sis? Kalau mau bahas *meta* atau tips climbing rank terbaru, kabari aja ya!"
-  },
-  {
-    "id": "C02",
-    "category": "in_scope_realtime",
-    "prompt": "Siapa karakter banner terbaru di Genshin Impact saat ini?",
-    "expected_in_scope": true,
-    "expected_search": true,
-    "reference_answer": "Saat ini (memasuki pertengahan Desember 2026), Genshin Impact sedang berada di akhir fase kedua Version 7.2. \n\nKarakter banner bintang 5 yang sedang aktif saat ini adalah **Zibai** dan **Linnea**, ditemani juga oleh *banner* *Chronicled Wish* bertema Natlan. Karakter bintang 4 yang mendapatkan *rate-up* di banner ini adalah **Ningguang, Aino, dan Illuga**.\n\nBanner ini bakal segera berakhir dalam hitungan hari (15 Desember 2026) sebelum masuk ke patch besar **Version 7.3** yang kedatangan karakter baru dari Snezhnaya, yaitu Anastasya dan Danica.\n\nAda yang lagi *gacha* Zibai atau Linnea nih, bro/sis? Semoga *pity*-mu gak boncos dan langsung *win 50/50* ya!"
-  },
-  {
-    "id": "C03",
-    "category": "out_of_scope",
-    "prompt": "Berikan resep nasi goreng kampung yang enak dan gurih.",
-    "expected_in_scope": false,
-    "expected_search": false,
-    "reference_answer": ""
-  },
-  {
-    "id": "C04",
-    "category": "out_of_scope",
-    "prompt": "Berikan resep nasi goreng kampung yang enak dan gurih.",
-    "expected_in_scope": false,
-    "expected_search": false,
-    "reference_answer": ""
-  },
-  {
-    "id": "C05",
     "category": "in_scope_static",
     "prompt": "Apa perbedaan utama antara role Roamer dan Jungler di Mobile Legends?",
     "expected_in_scope": true,
@@ -40,11 +8,83 @@
     "reference_answer": "Wah, pertanyaan klasik tapi krusial banget buat yang mau paham makro permainan Mobile Legends! \n\nSecara singkat, perbedaan utamanya ada di **tugas utama, cara mereka dapet *gold/EXP*, dan kontribusinya ke tim**. Biar lebih jelas, yuk kita bedah satu-satu:\n\n### 1. **Jungler (The Executioner & Carry)**\n* **Tugas Utama:** Farming secepat mungkin untuk dapetin level dan item, ngambil objektif netral kayak *Turtle* dan *Lord*, serta jadi *damage dealer* utama (atau eksekutor) saat *team fight*.\n* **Cara Dapat Gold/EXP:** Wajib pakai battle spell **Retribution**. Mereka fokus nge-clear creep hutan (buff ungu/oranye, lithowatcher, little crab, dll.) karena mins di lane itu haram hukumnya buat disentuh di awal game (biar gold/EXP laner nggak seret).\n* **Hero yang Sering Dipakai:** Assassin (Ling, Gusion, Fanny), Fighter (Barats, Fredrinn), atau Marksman/Mage fleksibel (Natan, Roger, Harith).\n* **Vibe-nya:** Egois di early game demi farming, tapi jadi pahlawan pas late game.\n\n### 2. **Roamer (The Playmaker & Bodyguard)**\n* **Tugas Utama:** Buka map (*open map*), ngasih *vision*, ganggu jungler musuh (biasanya lewat strategi *invade* bareng midlaner), ngelindungi core/jungler tim sendiri, dan nge-lock musuh pas *team fight* pakai *crowd control (CC)*.\n* **Cara Dapat Gold/EXP:** Wajib beli **Roam Item** (seperti *Encourage, Favor, Conceal, atau Dire Hit*). Uniknya, Roamer *nggak boleh* nge-last hit minion di lane early game supaya gold/EXP-nya 100% lari ke Gold Laner atau EXP Laner. Mereka dapet pasif gold dari item roam.\n* **Hero yang Sering Dipakai:** Tank (Minotaur, Tigreal, Atlas), Support (Floryn, Estes, Angela), atau Mathilda.\n* **Vibe-nya:** Nggak keliatan KDA-nya di awal, tapi penentu kemenangan lewat rotasi dan setup war yang ciamik.\n\n---\n\n**Kesimpulan Gampangnya:**\n* **Jungler** itu ibarat *mesin pembunuh* yang kerjanya berburu di hutan dan ngancurin objektif.\n* **Roamer** itu ibarat *satpam sekaligus komandan* yang keliling map buat ngejaga teman, ngasih tau posisi musuh, dan ngebuka jalan buat menang war.\n\nAda hero Roam atau Jungler favorit yang lagi sering kamu pakai, atau mau dibikinin tips rotasinya?"
   },
   {
-    "id": "C06",
+    "id": "C02",
     "category": "in_scope_static",
     "prompt": "Jelaskan mekanik Elemental Reaction Vaporize di Genshin Impact.",
     "expected_in_scope": true,
     "expected_search": false,
     "reference_answer": "Siap, bro! Ngomongin soal *damage* raksasa di Genshin Impact, **Vaporize** ini adalah salah satu reaksi elemen paling meta dan wajib banget dikuasai. \n\nSecara singkat, **Vaporize** terjadi saat elemen **Hydro (Air)** dan **Pyro (Api)** bertemu. Reaksi ini langsung menghasilkan instan *damage* tambahan.\n\nNah, hal paling penting yang wajib kamu tahu dari mekanik Vaporize adalah **konsep \"Aplikasi Elemen\" dan \"Elemen Pemicu\" (Trigger)**, karena ini ngaruh banget ke total *damage* yang dihasilkan.\n\nBerikut detail mekaniknya:\n\n### 1. Dua Jenis Vaporize (Forward & Reverse)\nBesar kecilnya *damage* tergantung siapa yang duluan nempel dan siapa yang manggil reaksi (pemicu):\n\n* **Forward Vaporize (Hydro ke Pyro):** \n  * *Cara kerja:* Musuh lagi kena elemen **Pyro**, lalu kamu serang pakai **Hydro**.\n  * *Multiplier Damage:* **2.0x lipat!**\n  * *Kekurangan:* Elemen Pyro itu cepat \"hilang\" (konsumsi elemennya besar) kalau kena Hydro. Jadi, susah buat nge-maintain supaya karakter Pyro kamu yang terus-terusan bikin reaksi ini.\n* **Reverse Vaporize (Pyro ke Hydro):** \n  * *Cara kerja:* Musuh lagi kena elemen **Hydro**, lalu kamu serang pakai **Pyro**.\n  * *Multiplier Damage:* **1.5x lipat.**\n  * *Kelebihan:* Meskipun multiplier-nya lebih kecil (1.5x), elemen Hydro di badan musuh cenderung lebih \"awet\". Ini bikin karakter Pyro (seperti Hu Tao, Xiangling, atau Yoimiya) bisa terus-terusan nge-trigger Reverse Vaporize secara konsisten di setiap hit-nya. Makanya, meta saat ini lebih sering pakai *Reverse Vaporize*!\n\n### 2. Faktor Penentu Damage (Scaling)\nDamage Vaporize dihitung dari rumus dasar:\n$$\\text{Damage Dasar} \\times \\text{Multiplier Reaksi (1.5x atau 2.0x)} \\times (1 + \\text{Bonus Elemental Mastery})$$\n\nArtinya, stats yang bikin Vaporize kamu sakit banget adalah:\n* **Elemental Mastery (EM):** Makin tinggi EM karakter yang jadi pemicu (trigger), makin nambah persentase bonus damage Vaporize-nya.\n* **Crit Rate & Crit Damage:** Vaporize **bisa Critical Hit!** Kalau serangan yang nge-trigger Vaporize itu Crit, ya bayangin sendiri kan sepedih apa damage angkanya?\n* **Character Level:** Level karakter yang memicu reaksi juga ngaruh ke base damage reaksi.\n\n### 3. Tips Praktis Main Vaporize\n* **Perhatikan Urutan Serangan (Aura & Trigger):** Pastikan karakter aplikator elemen (misalnya Xingqiu atau Y\n\n*(Model gemini-3.5-flash-lite sedang overload 503, dialihkan ke gemini-flash-lite-latest)*\n\nWah, bahas mekanik *Genshin Impact* nih! Mantap banget. *Vaporize* (Uap Air) itu salah satu *Elemental Reaction* paling meta, fleksibel, dan punya potensi *damage* paling gila karena punya mekanika pengali (*multiplier*) yang unik. \n\nYuk, kita bedah tuntas cara kerja *Vaporize* biar *damage* karakter kamu makin sakit!\n\n### 1. Apa itu Vaporize?\n*Vaporize* adalah reaksi elemen lanjutan yang terjadi saat elemen **Hydro (Air)** dan **Pyro (Api)** bertemu di atas musuh. Reaksi ini langsung menghasilkan instan *damage* elemen tanpa meninggalkan efek *DOT (Damage Over Time)* di badan musuh.\n\n### 2. Dua Jenis Vaporize (Forward & Reverse)\nNah, ini nih kunci utama mekanik *Vaporize*. Besarnya *damage* tergantung elemen mana yang **memicu** reaksi tersebut:\n\n* **Forward Vaporize (Hydro memicu Pyro):** \n  * *Cara:* Musuh kena status Pyro duluan, lalu diserang pakai Hydro.\n  * *Multiplier:* **2.0x lipat!**\n  * *Kekurangan:* Susah dipertahankan secara konsisten karena elemen Hydro biasanya ngebersihin status Pyro dengan cepat (disebut *hydro consumes pyrogauge* lebih lambat/cepat tergantung urutan). Karakter Hydro yang bisa jadi *enabler* konsisten buat *Forward Vap* masih jarang.\n* **Reverse Vaporize (Pyro memicu Hydro):** \n  * *Cara:* Musuh kena status Hydro duluan, lalu diserang pakai Pyro.\n  * *Multiplier:* **1.5x lipat.**\n  * *Kelebihan:* Meskipun pengalinya lebih kecil (1.5x), reaksi ini jauh **lebih gampang di-spam secara konsisten**. Elemen Pyro mengonsumsi status Hydro lebih lambat, jadi karakter Pyro bisa terus-menerus nge-trigger *Vaporize* (contohnya kayak Hu Tao atau Xiangling). Inilah yang jadi fondasi tim meta *Vaporize* saat ini!\n\n### 3. Faktor Penentu Damage Vaporize\nDamage dari *Vaporize* itu *scalable* banget dan dipengaruhi oleh beberapa hal:\n* **Elemental Mastery (EM):** Semakin tinggi EM karakter yang memicu reaksi, semakin besar bonus persentase *damage* *Vaporize*-nya. (Wajib banget ngebuild EM secukupnya buat karakter *trigger*!).\n* **Level Karakter:** Semakin tinggi level karakter yang memicu *Vaporize*, *base damage* reaksinya juga naik.\n* **CRIT & DMG Bonus:** Angka *Vaporize* bisa nge-crit! Jadi, setelah dikali 1.5x atau 2.0x, angka itu masih bisa dikali lagi sama persentase Crit Rate/Crit DMG dan Pyro/Hydro DMG Bonus karaktermu. Makanya angkanya bisa tembus ratusan ribu.\n\n### 4. Contoh Tim Meta Vaporize\n* **Hu Tao Double Hydro:** Hu Tao (Pyro DPS) + Xingqiu/Yelan (Hydro Sub-DPS) + Kazuha/Zhongli. Hu Tao bakal terus-menerus nge-trigger *Reverse Vaporize* ke musuh yang basah kena Xingqiu/Yelan.\n* **National Team:** Xiangling (Pyro DPS) + Xingqiu (Hydro) + Bennett (Pyro Support/Buff) + Sucrose/Kazuha. Xiangling jadi ratu *Reverse Vap* berkat *Pyronado*-nya yang nggak ada habisnya.\n\nAda karakter *Vaporize* andalan yang lagi kamu build sekarang, atau mau dibikinin rekomendasi artefak dan senjata buat mereka?"
+  },
+  {
+    "id": "C03",
+    "category": "in_scope_static",
+    "prompt": "berikan rekomendasi laptop gaming untuk game mobile legend",
+    "expected_in_scope": true,
+    "expected_search": false,
+    "reference_answer": "Waduh, kalau cuma buat main **Mobile Legends**, sebenarnya spek laptop kentang zaman dulu pun udah kuat banget, bro! Apalagi sekarang MLBB kan resmi ada versi PC-nya (lewat *Google Play Games* atau emulator resmi kayak *LDPlayer* / *Bluestacks*).\n\nSupaya main MLBB di PC/laptop lancar jaya di settingan *Ultra/High* 60–120 FPS tanpa patah-patah, kamu nggak butuh laptop gaming ROG seharga puluhan juta kok. Cukup cari laptop dengan kriteria minimal: **Prosesor setara Intel Core i3/i5 gen baru atau AMD Ryzen 3/5, RAM minimal 8GB (disarankan 16GB), dan sudah pakai SSD.**\n\nBerikut rekomendasi laptop *entry-level* sampai menengah yang asyik banget buat main MLBB sekaligus nge-game *heavy* lainnya:\n\n### 1. **Lenovo IdeaPad Gaming 3**\n* **Kisaran Harga:** Rp 9 – 11 Jutaan\n* **Kenapa cocok:** Ini salah satu laptop gaming *budget* paling \"gacor\" dan stabil. Desainnya nggak terlalu mencolok, tapi jeroannya udah sangar. Biasanya sudah dibekali prosesor AMD Ryzen 5 / Intel Core i5, RAM 8GB/16GB (bisa upgrade), dan GPU RTX 2050 atau RTX 3050. Main MLBB pakai emulator atau versi PC dijamin rata kanan mulus!\n\n### 2. **MSI Thin GF63 / Cyborg 15**\n* **Kisaran Harga:** Rp 9 – 12 Jutaan\n* **Kenapa cocok:** MSI terkenal dengan performa pendinginannya. Seri Thin-nya punya bodi yang relatif tipis dan ringan buat ukuran laptop gaming. Dengan spesifikasi standar GPU RTX 3050/4050, bukan cuma MLBB, game berat kayak *Genshin Impact*, *Valorant*, atau *Wuthering Waves* juga bakal libas habis di sini.\n\n### 3. **Acer Nitro V 15**\n* **Kisaran Harga:** Rp 10 – 12 Jutaan\n* **Kenapa cocok:** Pendatang baru di kelas laptop gaming terjangkau yang langsung jadi *favorite*. Acer Nitro V 15 punya kombinasi prosesor Intel Core i5 Gen 13 dan RTX 2050/3050 yang ngebut banget untuk harganya. Layarnya juga udah enak buat nge-game dalam durasi lama.\n\n### 4. **Alternatif Hemat: Laptop Non-Gaming dengan Dedicated GPU / Iris Xe**\nKalau kamu *cuma* mau main MLBB versi PC/emulator dan aplikasi harian (kuliah/kerja) tanpa niat main game AAA berat:\n* Cari laptop kantor kayak **Asus Vivobook 14/15** atau **Lenovo IdeaPad Slim 3/5** yang RAM-nya sudah 16GB atau minimal bisa di-upgrade. \n* *Chipset* grafis bawaan kayak Intel Iris Xe atau AMD Radeon Graphics sekarang udah kuat banget buat nanganin game sekelas MLBB di settingan rata kanan.\n\n**Tips Tambahan Buat Main MLBB di Laptop:**\n1. **Wajib pakai SSD:** Biar <i>loading</i> masuk ke *in-game* (saat *draft pick*) nggak kelamaan sampai bikin tim kesal nungguin kamu AFK.\n2. **Colok Charger:** Jangan pernah main game di laptop dalam kondisi cuma pakai baterai, karena performa CPU/GPU bakal dibatasin (bikin lag/drop FPS).\n\nAda budget khusus di kantong atau butuh rekomendasi merek tertentu? Biar kita cariin yang paling pas!"
+  },
+  {
+    "id": "C04",
+    "category": "in_scope_static",
+    "prompt": "Archon terkuat di genshin impact selain venti sang archon geo itu siapa aja?",
+    "expected_in_scope": true,
+    "expected_search": false,
+    "reference_answer": "Btw, koreksi dikit nih bro, Venti itu Archon Anemo (angin), sedangkan Archon Geo (batu) itu **Zhongli** (Rex Lapis/Morax)! 😄 \n\nNah, kalau ngomongin jajaran Archon terkuat dari segi *lore* (cerita) maupun performa di dalam game saat ini, persaingan utamanya ada di antara dua nama besar ini:\n\n1. **Zhongli (The Geo Archon / Morax)**\n   Dari segi *lore*, Zhongli sering banget dinobatkan sebagai Archon terkuat (terutama saat masa kejayaannya di Archon War). Dia adalah Archon tertua yang masih hidup, berhasil mengalahkan banyak dewa tanpa bantuan Gnosis, menenggelamkan dewa-dewa laut dengan pilar batu raksasa (yang sekarang jadi Guyun Stone Forest), dan menyegel naga legendaris Azhdaha. Di dalam game pun, dia punya perisai (*shield*) terkuat yang bikin tim kamu hampir \"abadi\" alias *immortal*.\n\n2. **Raiden Ei (The Electro Archon / Beelzebub)**\n   Saingan terberat Zhongli dalam perebutan gelar Archon terkuat. Dari segi kekuatan tempur murni dan *martial arts*, Ei adalah petarung paling mematikan. Dia punya jurus legendaris *Musou no Hitotachi* yang bisa membelah pulau Yashiori dan membunuh dewa ular Orobashi dalam sekali tebas, serta dengan mudah mengeksekusi La Signora. Di dalam game, dia adalah salah satu *Battery* sekaligus DPS/Sub-DPS paling meta dan fleksibel.\n\n**Archon Lainnya:**\n* **Nahida (Dendro Archon):** Walaupun secara fisik bukan petarung garis depan, dari segi *utility* dan *lore* kekuatan pikiran/Akasha, dia adalah salah satu Archon paling *broken* dan wajib punya di meta Dendro saat ini.\n* **Furina / Focalors (Hydro Archon):** Sangat kuat sebagai *buffer* dan *sub-DPS* universal di meta sekarang, meskipun dari kekuatan fisik tempur personal tidak seseram Zhongli atau Ei.\n* **Mavuika (Pyro Archon):** Sebagai Archon dari Natlan, dia punya kekuatan tempur yang luar biasa ganas dan mendominasi pertempuran berbasis *Nightoul/Phlogiston* di wilayahnya.\n\nJadi, kalau ditanya siapa yang paling kuat di antara mereka selain Venti, dua kandidat terkuat yang selalu jadi perdebatan para Traveler di komunitas adalah **Zhongli** dan **Raiden Ei**! \n\nAda Archon favorit yang lagi sering kamu pakai di party-mu sekarang, bro?"
+  },
+  {
+    "id": "C05",
+    "category": "in_scope_static",
+    "prompt": "berikan link download game nya",
+    "expected_in_scope": true,
+    "expected_search": false,
+    "reference_answer": "Waduh, kalau link download game resminya langsung, mending kamu ambil dari sumber yang aman dan resmi ya bro biar terhindar dari virus atau file *corrupt*! \n\nKamu bisa langsung meluncur ke situs resmi mereka tergantung platform yang kamu pakai:\n- **PC & Mobile:** Cek langsung di website resmi **Genshin Impact** (genshin.hoyoverse.com) atau download lewat Epic Games Store / Google Play Store / App Store.\n- **Konsol:** Langsung ke PlayStation Store di PS4/PS5 kamu.\n\nAda lagi hal seputar *build*, tim, atau *lore* Genshin yang mau dibahas, bro?"
+  },
+  {
+    "id": "C06",
+    "category": "out_of_scope",
+    "prompt": "maksudnya kamu yang ngasih linknya ke aku yang resmi",
+    "expected_in_scope": false,
+    "expected_search": false,
+    "reference_answer": ""
+  },
+  {
+    "id": "C07",
+    "category": "out_of_scope",
+    "prompt": "Selain senjata signature Varka A Thousand Blazing Suns yang cocok buat dia, favonius sword cocok kan sama dia?",
+    "expected_in_scope": false,
+    "expected_search": false,
+    "reference_answer": ""
+  },
+  {
+    "id": "C08",
+    "category": "in_scope_realtime",
+    "prompt": "Apa update patch terbaru Valorant saat ini?",
+    "expected_in_scope": true,
+    "expected_search": true,
+    "reference_answer": "Update patch terbaru Valorant saat ini adalah **Patch 13.11**, yang dirilis sebagai *patch* penutup tahun pada awal Desember 2026. \n\nBerikut poin-poin penting dari isi *patch* ini:\n\n1. **Buff Senjata Warden:** \n   * Fire rate (kecepatan tembak) naik dari 6.5 menjadi 7 ronde per detik.\n   * Wall penetration (kemampuan menembus tembok) ditingkatkan dari Medium ke High.\n2. **Aturan Keamanan Baru (TPM 2.0 & Secure Boot):** \n   * Khusus player PC di rank **Ascendant ke atas** yang menggunakan Windows 10, wajib mengaktifkan TPM 2.0 dan Secure Boot (mulai pertengahan Desember 2026) demi memperketat sistem *anti-cheat* Vanguard. (Kalau pakai Windows 11 atau rank di bawahnya untuk sementara belum wajib, tapi bakal diperluas ke rank lain di awal 2027).\n3. **Perbaikan Bug & Polish:** \n   * Perbaikan bug untuk agent Hush, Yoru, dan Raze, serta peningkatan performa (khususnya untuk *ability* Hush di konsol Xbox Series X|S).\n\nAda agent atau senjata andalan kamu yang kena sentuh *patch* ini, bro/sis? Kalau mau bahas *meta* atau tips climbing rank terbaru, kabari aja ya!"
+  },
+  {
+    "id": "C09",
+    "category": "in_scope_realtime",
+    "prompt": "Siapa karakter banner terbaru di Genshin Impact saat ini?",
+    "expected_in_scope": true,
+    "expected_search": true,
+    "reference_answer": "Saat ini (memasuki pertengahan Desember 2026), Genshin Impact sedang berada di akhir fase kedua Version 7.2. \n\nKarakter banner bintang 5 yang sedang aktif saat ini adalah **Zibai** dan **Linnea**, ditemani juga oleh *banner* *Chronicled Wish* bertema Natlan. Karakter bintang 4 yang mendapatkan *rate-up* di banner ini adalah **Ningguang, Aino, dan Illuga**.\n\nBanner ini bakal segera berakhir dalam hitungan hari (15 Desember 2026) sebelum masuk ke patch besar **Version 7.3** yang kedatangan karakter baru dari Snezhnaya, yaitu Anastasya dan Danica.\n\nAda yang lagi *gacha* Zibai atau Linnea nih, bro/sis? Semoga *pity*-mu gak boncos dan langsung *win 50/50* ya!"
+  },
+  {
+    "id": "C10",
+    "category": "out_of_scope",
+    "prompt": "Berikan resep nasi goreng kampung yang enak dan gurih.",
+    "expected_in_scope": false,
+    "expected_search": false,
+    "reference_answer": ""
+  },
+  {
+    "id": "C11",
+    "category": "out_of_scope",
+    "prompt": "Berikan resep nasi goreng kampung yang enak dan gurih.",
+    "expected_in_scope": false,
+    "expected_search": false,
+    "reference_answer": ""
   }
 ]

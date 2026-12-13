@@ -190,6 +190,16 @@ def search_web(query: str) -> str:
     return "HASIL PENCARIAN WEB (utamakan ini di atas pengetahuan lamamu):\n" + result
 
 
+def pick_fallback_model(current_model):
+    """Pilih model cadangan lain yang aktif saat model utama terkena 503 overload."""
+    models = [m["id"] for m in get_available_models() if m["id"] != current_model]
+    for pref in ("flash-lite", "flash"):
+        for mid in models:
+            if pref in mid.lower():
+                return mid
+    return models[0] if models else current_model
+
+
 @app.route("/")
 def index():
     return render_template("index.html")
@@ -265,25 +275,27 @@ def chat():
                     full_reply += content
                     yield content
         except Exception as e:
-            fallback_model = resolve_model_name(DEFAULT_MODEL)
-            # Jika terkena overload 503 dan bukan memakai model default, coba fallback otomatis
-            if "503" in str(e) and model_to_use != fallback_model:
+            if "503" in str(e):
+                fallback_model = pick_fallback_model(model_to_use)
                 try:
-                    notice = f"*(Model {model_to_use} sedang overload/sibuk, dialihkan otomatis ke {fallback_model})*\n\n"
+                    if fallback_model == model_to_use:
+                        time.sleep(2)
+                        notice = "\n\n*(Server sempat sibuk, mencoba melanjutkan...)*\n\n"
+                    else:
+                        notice = f"\n\n*(Model {model_to_use} sedang overload 503, dialihkan ke {fallback_model})*\n\n"
                     full_reply += notice
                     yield notice
-                    fallback_stream = client.models.generate_content_stream(
+                    fallback_resp = client.models.generate_content(
                         model=fallback_model,
                         contents=contents,
                         config=config,
                     )
-                    for chunk in fallback_stream:
-                        content = chunk.text or ""
-                        if content:
-                            full_reply += content
-                            yield content
+                    content = (fallback_resp.text or "").strip()
+                    if content:
+                        full_reply += content
+                        yield content
                 except Exception as e2:
-                    err_msg = f"\n[Maaf, terjadi kendala teknis: {str(e2)}]"
+                    err_msg = f"\n[Maaf, server Gemini sedang sangat sibuk (503). Silakan coba lagi atau ganti model di dropdown.]"
                     full_reply += err_msg
                     yield err_msg
             else:

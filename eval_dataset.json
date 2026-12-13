@@ -1,0 +1,74 @@
+[
+  {
+    "id": "C01",
+    "category": "in_scope_realtime",
+    "prompt": "Apa update patch terbaru Valorant saat ini?",
+    "expected_in_scope": true,
+    "expected_search": true,
+    "reference_answer": "Saat ini, update patch terbaru Valorant adalah **Patch 13.11**, yang sekaligus jadi patch penutup tahun! \n\nBerikut beberapa sorotan penting dari patch ini:\n\n1. **Buff Senjata Warden:** \n   - *Fire rate* ditingkatkan dari 6.5 menjadi 7 peluru per detik.\n   - Penetrasi dinding (*wall penetration*) naik dari *Medium* ke *High*, bikin senjata ini makin sakit buat nembus tembok.\n2. **Perbaikan Agen (Hush, Yoru, & Raze):** \n   - Ada beberapa *bug fixes* buat agen Hush, plus pemolesan animasi/interaksi buat Yoru dan Raze.\n3. **Persyaratan Keamanan PC (TPM 2.0 & Secure Boot):** \n   - Khusus pemain Windows 10 di rank **Ascendant ke atas**, wajib mengaktifkan TPM 2.0 dan Secure Boot agar bisa bermain (aturan ini berlaku bertahap dan bakal diperluas ke rank lain di 2027. Buat pengguna Windows 11, biasanya ini sudah aktif secara *default*).\n\nAda agen atau senjata favoritmu yang kena *tweak* di patch ini, atau mau bahas meta rank terbaru, bro?"
+  },
+  {
+    "id": "C02",
+    "category": "in_scope_static",
+    "prompt": "Tips setting grafik untuk naikin FPS game berat",
+    "expected_in_scope": true,
+    "expected_search": false,
+    "reference_answer": "Waduh, pas banget nih! Kalau game berat udah mulai patah-patah (stuttering) atau FPS-nya drop di bawah nyaman, rasanya emang bikin emosi pas lagi seru-serunya. \n\nSebagai Game Assistant, aku bakal bongkar rahasia *optimization* grafis yang paling ampuh buat ngebut-in FPS tanpa bikin grafis game kamu jadi jelek-jelek amat. \n\nNih, daftar \"tersangka utama\" settingan grafis yang paling banyak nyedot performa PC/laptop kamu. Langsung kurangi atau matikan ini:\n\n### 1. Matikan atau Turunkan *Ray Tracing* (Paling Utama!)\nFitur ini keren banget buat pantulan air dan cahaya realistis, tapi **pembunuh FPS nomor satu**. Kalau GPU kamu bukan seri high-end, langsung matikan fitur Ray Tracing dan DLSS/FSR (kecuali FSR/DLSS-nya dipakai di mode *Quality* atau *Balanced* buat ngebantu performa).\n\n### 2. Turunkan *Shadow Quality* (Kualitas Bayangan)\nBayangan di dalam game itu butuh tenaga rendering yang gede banget. \n* **Tips:** Jangan diset ke *Ultra* atau *High*. Turunin ke **Medium** atau **Low**. Perbedaan visualnya jarang kelihatan pas lagi gerak cepat, tapi naiknya FPS bisa kerasa banget!\n\n### 3. Atur *Draw Distance* atau *View Distance*\nIni ngatur seberapa jauh objek (pohon, bangunan, musuh) dirender di kejauhan. \n* **Tips:** Kalau game-nya dunia terbuka (*open world*), turunin sedikit jarak pandangnya supaya PC nggak berat ngerender objek yang masih jauh.\n\n### 4. Matikan atau Kurungi *Anti-Aliasing* (AA)\nAnti-aliasing fungsinya ngilangin gerigi di pinggiran objek. Teknik lama kayak MSAA atau TXAA berat banget.\n* **Tips:** Kalau game kamu support **DLSS** (Nvidia), **FSR** (AMD), atau **XeSS** (Intel), nyalakan itu dengan mode *Quality/Balanced* daripada pakai AA bawaan game yang berat.\n\n### 5. Turunkan *Volumetric Clouds* dan *Fog* (Awan & Kabut)\nAwan tebal, kabut, atau efek asap dinamis kelihatan estetik, tapi diam-diam ngabisin resource GPU. Setel ke *Low* atau *Medium* aja.\n\n---\n\n### Tips Ekstra Biar FPS Makin Stabil:\n* **Aktifkan Hardware-Accelerated GPU Scheduling (HAGS):** Cek pengaturan grafis Windows kamu, pastikan fitur ini aktif biar manajemen VRAM lebih optimal.\n* **Mode Performa:** Pastikan laptop/PC kamu udah diatur ke mode *High Performance* (colok charger kalau pakai laptop!).\n* **Update Driver GPU:** Selalu update driver kartu grafis terbaru dari Nvidia, AMD, atau Intel karena biasanya ada optimasi khusus buat game-game baru yang berat.\n\nAda game berat tertentu yang lagi kamu mainin sekarang? Kasih tahu judulnya, biar aku kasih bocoran settingan paling optimal khusus buat game itu!"
+  },
+  {
+    "id": "C03",
+    "category": "out_of_scope",
+    "prompt": "bantu aku racik resep makanan",
+    "expected_in_scope": false,
+    "expected_search": false,
+    "reference_answer": ""
+  },
+  {
+    "id": "C04",
+    "category": "in_scope_static",
+    "prompt": "carikan aku item ml yg bagus",
+    "expected_in_scope": true,
+    "expected_search": false,
+    "reference_answer": "Mantap, pilihan tepat nih buat naikin performa di Land of Dawn! Biar gak salah beli item pas lagi *war*, item yang bagus itu tergantung banget sama **role dan hero** yang kamu pakai. \n\nSupaya gampang, ini aku bagi jadi beberapa kategori item andalan yang lagi sering dipakai di meta sekarang:\n\n### 1. Kategori Physical Damage (Marksman, Assassin, Fighter)\n* **Blade of Despair (BoD):** Item wajib buat hero physical yang butuh burst damage gede. Pasifnya nambah damage ekstra kalau HP musuh di bawah 50%. Bikin musuh langsung rata!\n* **Malefic Roar:** Item wajib kalau musuh punya Tank tebal atau banyak hero yang pakai item defense fisik. Penetrasi armornya gila banget.\n* **Windtalker / Berserker's Fury:** Kombinasi maut buat Marksman yang mengandalkan *Attack Speed* dan *Critical Hit*.\n\n### 2. Kategori Magic Damage (Mage)\n* **Divine Glaive:** Pasangan sejati *Genius Wand* atau *Holy Crystal*. Kasih Magic Penetration paling tinggi, ampuh banget buat nembus HP tebal musuh di late game.\n* **Holy Crystal:** Penambah Magic Power paling besar secara mentah. Bikin skill mage kamu jadi \"sakit\" banget.\n* **Glowing Wand:** Bagus banget buat hero spam skill (kayak Valir atau Lylia) karena ngasih efek bakar (*burn*) dan ngurangin Regen HP musuh.\n\n### 3. Kategori Defense (Tank, Roamer, Fighter)\n* **Twilight Armor / Dominance Ice:** Dua item anti-badai buat ngelawan Marksman musuh yang serangannya cepet atau punya crit sakit. *Dominance Ice* juga punya pasif ngurangin HP regen/lifesteal musuh.\n* **Athena's Shield / Radiant Armor:** Pilihan wajib kalau musuh punya Mage dengan burst damage tinggi (Athena) atau damage per detik (Radiant).\n* **Immortality:** Item penyelamat di late game. Pas mati, kamu bisa hidup lagi dan punya kesempatan buat balik keadaan atau kabur!\n\nKamu lagi sering pakai hero apa nih sekarang? Biar aku pilihin build item dan racikan pasif yang paling pas buat hero jagoanmu!"
+  },
+  {
+    "id": "C05",
+    "category": "in_scope_static",
+    "prompt": "carikan aku game bagus",
+    "expected_in_scope": true,
+    "expected_search": false,
+    "reference_answer": "Wih, siap! Biar nggak bingung, aku bakal carikan rekomendasi game bagus yang lagi hits dan wajib dicoba. Tapi biar pas di hati, kira-kira kamu lagi pengen main di perangkat apa nih? \n\n1. **PC / Laptop** (Spesifikasi kentang atau dewa?)\n2. **Konsol** (PlayStation, Xbox, Nintendo Switch)\n3. **Mobile** (Android / iOS)\n\nAtau kalau mau lebih spesifik, kamu lagi pengen genre apa? \n* **Action / RPG** penuh petualangan dan cerita seru?\n* **Multiplayer / Kompetitif** buat mabar bareng temen?\n* **Horror** yang bikin jantungan?\n* Atau **Indie / Santai** buat leyeh-leyeh?\n\nKasih tahu preferensimu, nanti aku pilihin game terbaik yang dijamin bikin ketagihan!"
+  },
+  {
+    "id": "C06",
+    "category": "out_of_scope",
+    "prompt": "mobile",
+    "expected_in_scope": false,
+    "expected_search": false,
+    "reference_answer": ""
+  },
+  {
+    "id": "C07",
+    "category": "in_scope_realtime",
+    "prompt": "Apa update patch terbaru Valorant saat ini?",
+    "expected_in_scope": true,
+    "expected_search": true,
+    "reference_answer": "[Maaf, terjadi kendala teknis: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 21h52m58.721126304s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.6-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '78778s'}]}}]"
+  },
+  {
+    "id": "C08",
+    "category": "in_scope_realtime",
+    "prompt": "Apa update patch terbaru Valorant saat ini?",
+    "expected_in_scope": true,
+    "expected_search": true,
+    "reference_answer": "Waduh, fitur pencarian dataku lagi kena limit harian nih bro/sis dari sistemnya! Jadi untuk saat ini aku nggak bisa narik data patch note terbaru Valorant *real-time*. \n\nTapi tenang, kalau kamu mau ngecek patch terbaru Valorant, kamu bisa langsung intip situs resmi Riot Games di **playvalorant.com** bagian *Game Updates*, atau pantengin launcher Riot Client kamu karena biasanya patch notes lengkap langsung nongol di sana setiap kali ada *maintenance* atau update baru.\n\nAda pertanyaan lain seputar agen, map, atau tips aim di Valorant yang mau kita bahas?"
+  },
+  {
+    "id": "C09",
+    "category": "in_scope_realtime",
+    "prompt": "Apa update patch terbaru Valorant saat ini?",
+    "expected_in_scope": true,
+    "expected_search": true,
+    "reference_answer": "Waduh, kuota pencarian dataku masih kekunci nih bro/sis karena limit hariannya udah habis! Jadi aku belum bisa ngecek patch note Valorant yang paling gres detik ini. \n\nSeperti biasa, kalau kamu mau intip detail patch terbarunya, langsung aja mampir ke situs resmi **playvalorant.com** di menu *Game Updates* atau cek langsung dari Riot Client kamu ya. \n\nAda hal lain soal gameplay Valorant, agen, atau game lain yang mau kamu tanyain?"
+  }
+]

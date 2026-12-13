@@ -26,7 +26,7 @@ body::before {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: #080a10 url('/static/circuit_bg.png') no-repeat left bottom;
+  background: #080a10 url('/static/images/circuit_bg.png') no-repeat left bottom;
   background-size: cover;
   z-index: 0;
   pointer-events: none;

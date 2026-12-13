@@ -364,7 +364,7 @@ function addMessageUI(text, sender, fileInfo = null, msgId = null) {
   } else {
     wrapper.innerHTML = `
       <div class="bot-avatar">
-        <img src="/static/logo_icon.png" alt="Game Assistant Bot Logo">
+        <img src="/static/images/logo_icon.png" alt="Game Assistant Bot Logo">
       </div>
       <div class="msg-bubble bot">
         <div class="bot-header-tab">

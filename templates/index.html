@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Game Assistant AI - Gaming Assistant Dashboard</title>
-  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo_icon.png') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo_icon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
@@ -19,7 +19,7 @@
     <aside class="sidebar-left">
       <div class="brand-header">
         <div class="brand-logo">
-          <img src="{{ url_for('static', filename='logo_icon.png') }}" alt="Game Assistant AI Logo" class="brand-logo-img">
+          <img src="{{ url_for('static', filename='images/logo_icon.png') }}" alt="Game Assistant AI Logo" class="brand-logo-img">
         </div>
         <div class="brand-titles">
           <span class="brand-name">Game Assistant</span>
@@ -127,7 +127,7 @@
         <!-- Welcome banner shown when empty -->
         <div id="welcome-banner" class="welcome-banner">
           <div class="welcome-icon">
-            <img src="{{ url_for('static', filename='logo_icon.png') }}" alt="Game Assistant AI Logo" class="welcome-logo-img">
+            <img src="{{ url_for('static', filename='images/logo_icon.png') }}" alt="Game Assistant AI Logo" class="welcome-logo-img">
           </div>
           <h3>Mau bahas game apa hari ini?</h3>
           <p>Tanya rekomendasi game, build karakter, strategi boss, atau walkthrough misi.</p>
@@ -345,7 +345,7 @@
     </aside>
   </div>
 
-  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>

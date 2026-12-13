@@ -7,9 +7,11 @@ import time
 from datetime import date, datetime
 from google.genai import types
 
-DATASET_FILE = "eval_dataset.json"
-RESULTS_FILE = "eval_results.json"
-FEEDBACK_FILE = "feedback_log.json"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+DATASET_FILE = os.path.join(DATA_DIR, "eval_dataset.json")
+RESULTS_FILE = os.path.join(DATA_DIR, "eval_results.json")
+FEEDBACK_FILE = os.path.join(DATA_DIR, "feedback_log.json")
 
 # Ambang batas minimal Cosine Similarity (%) agar jawaban dianggap relevan
 TFIDF_THRESHOLD = 15.0
@@ -209,6 +211,7 @@ def load_saved_results():
 
 
 def save_model_result(nama_model, laporan_model):
+    os.makedirs(DATA_DIR, exist_ok=True)
     store = load_saved_results()
     store["models"][nama_model] = laporan_model
     store["updated_at"] = datetime.now().isoformat()
@@ -262,6 +265,7 @@ def append_feedback(rating, model, snippet):
             "timestamp": datetime.now().isoformat(),
         }
     )
+    os.makedirs(DATA_DIR, exist_ok=True)
     with open(FEEDBACK_FILE, "w", encoding="utf-8") as f:
         json.dump(entries[-200:], f, ensure_ascii=False, indent=2)
 
@@ -530,6 +534,7 @@ def simpan_dataset_dari_chat(daftar_chat):
         )
 
     if dataset_baru:
+        os.makedirs(DATA_DIR, exist_ok=True)
         with open(DATASET_FILE, "w", encoding="utf-8") as f:
             json.dump(dataset_baru, f, ensure_ascii=False, indent=2)
 
@@ -650,6 +655,8 @@ def evaluasi_riwayat_chat(daftar_chat):
 
 
 if __name__ == "__main__":
+    if BASE_DIR not in sys.path:
+        sys.path.insert(0, BASE_DIR)
     from app import DEFAULT_MODEL, SYSTEM_PROMPT, client, search_context
 
     if not os.environ.get("GEMINI_API_KEY"):

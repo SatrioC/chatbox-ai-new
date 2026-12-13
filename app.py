@@ -9,7 +9,7 @@ from flask import Flask, request, Response, render_template, stream_with_context
 from google import genai
 from google.genai import types
 from datetime import date
-from evaluator import (
+from core.evaluator import (
     append_feedback,
     evaluasi_riwayat_chat,
     jalankan_evaluasi,

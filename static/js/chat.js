@@ -555,7 +555,7 @@ const toggleRightHeaderBtn = document.getElementById("toggle-right-header-btn");
 
 const mobileBackdrop = document.createElement("div");
 mobileBackdrop.className = "mobile-backdrop";
-document.body.appendChild(mobileBackdrop);
+(document.querySelector(".app-dashboard") || document.body).appendChild(mobileBackdrop);
 
 function syncMobileBackdrop() {
   const leftOpen = sidebarLeft && sidebarLeft.classList.contains("mobile-open");

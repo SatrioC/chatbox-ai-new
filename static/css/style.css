@@ -72,6 +72,7 @@ body {
   display: flex;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   position: relative;
   -webkit-font-smoothing: antialiased;
@@ -93,6 +94,7 @@ body::before {
   z-index: 1;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   overflow: hidden;
   background: transparent;

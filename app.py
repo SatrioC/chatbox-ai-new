@@ -369,9 +369,11 @@ def run_evaluation_endpoint():
 
 @app.route("/api/seed-chats", methods=["GET"])
 def seed_chats_endpoint():
-    """Kirim riwayat chat awal dari eval_dataset.json untuk browser baru."""
+    """Kirim riwayat chat awal dari eval_dataset.json yang dikelompokkan per channel/sesi."""
     dataset = load_dataset()
-    chats = []
+    grouped = {}
+    order = []
+
     for item in dataset:
         prompt = (item.get("prompt") or "").strip()
         if not prompt:
@@ -379,8 +381,18 @@ def seed_chats_endpoint():
         reply = (item.get("reference_answer") or "").strip()
         if not reply:
             reply = "Waduh, aku cuma spesialis game nih bro/sis! Ada pertanyaan soal game yang lagi kamu mainkan atau butuh rekomendasi game seru?"
-        chats.append({"id": item.get("id", ""), "prompt": prompt, "reply": reply})
-    return jsonify({"chats": chats})
+
+        title = (item.get("session_title") or "").strip()
+        if not title:
+            title = prompt[:32] + ("..." if len(prompt) > 32 else "")
+
+        if title not in grouped:
+            grouped[title] = []
+            order.append(title)
+        grouped[title].append({"id": item.get("id", ""), "prompt": prompt, "reply": reply})
+
+    sessions = [{"title": t, "chats": grouped[t]} for t in order]
+    return jsonify({"sessions": sessions})
 
 
 @app.route("/api/feedback", methods=["POST"])

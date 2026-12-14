@@ -584,17 +584,19 @@ async function initChatSessions() {
       const resp = await fetch("/api/seed-chats");
       if (resp.ok) {
         const data = await resp.json();
-        const seeded = (data.chats || []).map((item, idx) => {
-          const ts = Date.now() - idx * 60000;
-          const title = item.prompt.length > 32 ? item.prompt.slice(0, 32) + "..." : item.prompt;
+        const seeded = (data.sessions || []).map((sess, sIdx) => {
+          const baseTs = Date.now() - sIdx * 600000;
+          const messages = [];
+          (sess.chats || []).forEach((item, mIdx) => {
+            const ts = baseTs + mIdx * 2000;
+            messages.push({ id: `msg_u_seed_${sIdx}_${mIdx}`, role: "user", content: item.prompt, timestamp: ts });
+            messages.push({ id: `msg_b_seed_${sIdx}_${mIdx}`, role: "bot", content: item.reply, timestamp: ts + 1000 });
+          });
           return {
-            id: `seed_${item.id || idx}`,
-            title,
-            updatedAt: ts,
-            messages: [
-              { id: `msg_u_seed_${idx}`, role: "user", content: item.prompt, timestamp: ts },
-              { id: `msg_b_seed_${idx}`, role: "bot", content: item.reply, timestamp: ts + 1000 },
-            ],
+            id: `seed_session_${sIdx}`,
+            title: sess.title,
+            updatedAt: baseTs,
+            messages,
           };
         });
         if (seeded.length > 0) {

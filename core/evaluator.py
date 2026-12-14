@@ -537,6 +537,7 @@ def simpan_dataset_dari_chat(daftar_chat):
         dataset_baru.append(
             {
                 "id": f"C{nomor:02d}",
+                "session_title": (item.get("session_title") or "").strip(),
                 "category": kategori,
                 "prompt": prompt,
                 "expected_in_scope": in_scope,

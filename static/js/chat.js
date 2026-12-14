@@ -577,13 +577,47 @@ input.addEventListener("keypress", (e) => {
 });
 
 // INISIALISASI SAAT HALAMAN DIBUKA
-const initialSessions = getSessions();
-if (initialSessions.length > 0) {
-  loadSession(initialSessions[0].id);
-} else {
-  renderLeftSessions();
-  renderRightQuestions();
+async function initChatSessions() {
+  const raw = localStorage.getItem("gamemerge_sessions");
+  if (raw === null) {
+    try {
+      const resp = await fetch("/api/seed-chats");
+      if (resp.ok) {
+        const data = await resp.json();
+        const seeded = (data.chats || []).map((item, idx) => {
+          const ts = Date.now() - idx * 60000;
+          const title = item.prompt.length > 32 ? item.prompt.slice(0, 32) + "..." : item.prompt;
+          return {
+            id: `seed_${item.id || idx}`,
+            title,
+            updatedAt: ts,
+            messages: [
+              { id: `msg_u_seed_${idx}`, role: "user", content: item.prompt, timestamp: ts },
+              { id: `msg_b_seed_${idx}`, role: "bot", content: item.reply, timestamp: ts + 1000 },
+            ],
+          };
+        });
+        if (seeded.length > 0) {
+          localStorage.setItem("gamemerge_sessions", JSON.stringify(seeded));
+          loadSession(seeded[0].id);
+          return;
+        }
+      }
+    } catch (err) {
+      console.warn("Gagal memuat riwayat awal:", err);
+    }
+  }
+
+  const initialSessions = getSessions();
+  if (initialSessions.length > 0) {
+    loadSession(initialSessions[0].id);
+  } else {
+    renderLeftSessions();
+    renderRightQuestions();
+  }
 }
+
+initChatSessions();
 
 // ==========================================================================
 // FEEDBACK LIVE & DASHBOARD EVALUASI AKURASI

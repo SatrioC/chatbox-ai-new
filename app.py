@@ -367,6 +367,22 @@ def run_evaluation_endpoint():
     return jsonify({"model": model_to_use, "report": laporan, "store": store})
 
 
+@app.route("/api/seed-chats", methods=["GET"])
+def seed_chats_endpoint():
+    """Kirim riwayat chat awal dari eval_dataset.json untuk browser baru."""
+    dataset = load_dataset()
+    chats = []
+    for item in dataset:
+        prompt = (item.get("prompt") or "").strip()
+        if not prompt:
+            continue
+        reply = (item.get("reference_answer") or "").strip()
+        if not reply:
+            reply = "Waduh, aku cuma spesialis game nih bro/sis! Ada pertanyaan soal game yang lagi kamu mainkan atau butuh rekomendasi game seru?"
+        chats.append({"id": item.get("id", ""), "prompt": prompt, "reply": reply})
+    return jsonify({"chats": chats})
+
+
 @app.route("/api/feedback", methods=["POST"])
 def submit_feedback():
     payload = request.get_json(silent=True) or {}

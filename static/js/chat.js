@@ -579,7 +579,21 @@ input.addEventListener("keypress", (e) => {
 // INISIALISASI SAAT HALAMAN DIBUKA
 async function initChatSessions() {
   const raw = localStorage.getItem("gamemerge_sessions");
-  if (raw === null) {
+  const seedVer = localStorage.getItem("gamemerge_seed_version");
+  let existing = [];
+  try {
+    existing = raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    existing = [];
+  }
+
+  // Migrasi otomatis dari seed lama (terpisah per soal) ke seed v2 (dikelompokkan per channel)
+  const isOldSeedOnly =
+    existing.length > 0 &&
+    existing.every((s) => typeof s.id === "string" && s.id.startsWith("seed_")) &&
+    seedVer !== "v2";
+
+  if (raw === null || isOldSeedOnly) {
     try {
       const resp = await fetch("/api/seed-chats");
       if (resp.ok) {
@@ -601,6 +615,7 @@ async function initChatSessions() {
         });
         if (seeded.length > 0) {
           localStorage.setItem("gamemerge_sessions", JSON.stringify(seeded));
+          localStorage.setItem("gamemerge_seed_version", "v2");
           loadSession(seeded[0].id);
           return;
         }

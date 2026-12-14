@@ -73,15 +73,29 @@ body {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
+  position: relative;
   -webkit-font-smoothing: antialiased;
 }
 
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url('/static/images/circuit_bg.png') no-repeat left bottom;
+  background-size: cover;
+  opacity: 0.32;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .app-dashboard {
+  position: relative;
+  z-index: 1;
   width: 100vw;
   height: 100vh;
   display: flex;
   overflow: hidden;
-  background: var(--bg-canvas);
+  background: transparent;
 }
 
 /* ==========================================================================
@@ -353,7 +367,7 @@ body {
 .chat-main {
   flex: 1;
   min-width: 0;
-  background: var(--bg-canvas);
+  background: transparent;
   display: flex;
   flex-direction: column;
   position: relative;

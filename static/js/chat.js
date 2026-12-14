@@ -417,6 +417,10 @@ async function sendMessage() {
       })
     });
 
+    if (!response.ok) {
+      throw new Error(`Server merespons HTTP ${response.status}`);
+    }
+
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     let result = "";
@@ -432,6 +436,11 @@ async function sendMessage() {
       result += decoder.decode(value, { stream: true });
       botContentEl.innerHTML = typeof marked !== "undefined" ? marked.parse(result) : result;
       chatViewport.scrollTop = chatViewport.scrollHeight;
+    }
+
+    if (!result.trim()) {
+      result = "Maaf, tidak ada respons dari model. Silakan coba kirim ulang atau ganti model di dropdown.";
+      botContentEl.innerHTML = escapeHtml(result);
     }
 
     // Simpan balasan bot ke memori sesi

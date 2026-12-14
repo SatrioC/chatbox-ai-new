@@ -211,7 +211,7 @@ def reset():
 
 @app.route("/chat", methods=["POST"])
 def chat():
-    data = request.get_json(force=True)
+    data = request.get_json(silent=True) or {}
     user_message = (data.get("message") or "").strip()
     requested_model = data.get("model")
     attached_file = data.get("file")

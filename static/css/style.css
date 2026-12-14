@@ -515,24 +515,13 @@ body {
   max-width: 600px;
   width: 100%;
   text-align: left;
-  padding: 28px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 6px;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
 }
 
 .welcome-icon {
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-}
-
-.welcome-logo-img {
-  width: 48px;
-  height: 48px;
-  border-radius: 6px;
-  object-fit: cover;
-  border: 1px solid var(--border-strong);
+  display: none;
 }
 
 .welcome-banner h3 {

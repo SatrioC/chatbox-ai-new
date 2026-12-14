@@ -50,7 +50,23 @@ function getSessions() {
 
 function saveSessions(sessions) {
   if (sessions.length > 50) sessions = sessions.slice(0, 50);
-  localStorage.setItem("gamemerge_sessions", JSON.stringify(sessions));
+  try {
+    localStorage.setItem("gamemerge_sessions", JSON.stringify(sessions));
+  } catch (err) {
+    // Jika kuota localStorage penuh akibat lampiran gambar besar, buang base64 previewUrl lalu simpan ulang
+    sessions.forEach((s) => {
+      (s.messages || []).forEach((m) => {
+        if (m.fileInfo && m.fileInfo.previewUrl) {
+          m.fileInfo.previewUrl = null;
+        }
+      });
+    });
+    try {
+      localStorage.setItem("gamemerge_sessions", JSON.stringify(sessions));
+    } catch (e2) {
+      console.warn("Kuota localStorage penuh:", e2);
+    }
+  }
   renderLeftSessions();
   renderRightQuestions();
 }
@@ -166,6 +182,7 @@ function renderRightQuestions() {
 
     // FITUR UTAMA: KLIK KARTU = LANGSUNG NAIK / SCROLL KE PESAN TERSEBUT! BUKAN GENERATE ULANG!
     card.addEventListener("click", () => {
+      closeMobileDrawers();
       jumpToMessage(q.id);
     });
 
@@ -192,6 +209,7 @@ function jumpToMessage(targetId) {
 
 // BUKA SESI CHAT TERTENTU
 function loadSession(sessionId) {
+  closeMobileDrawers();
   const sessions = getSessions();
   const targetSession = sessions.find(s => s.id === sessionId);
   if (!targetSession) return;
@@ -241,6 +259,7 @@ function deleteSession(sessionId) {
 
 // MULAI OBROLAN BARU (+ New Chat)
 async function startNewChat() {
+  closeMobileDrawers();
   currentSessionId = null;
   messagesContainer.innerHTML = "";
   welcomeBanner.style.display = "block";
@@ -529,23 +548,60 @@ clearHistoryBtn.addEventListener("click", () => {
   }
 });
 
-// TOGGLE BUKA / TUTUP SIDEBAR KIRI (1 Tombol di Header)
+// TOGGLE BUKA / TUTUP SIDEBAR KIRI & KANAN (Mendukung Desktop Collapse & Mobile Slide-Over Drawer)
 const sidebarLeft = document.querySelector(".sidebar-left");
 const toggleLeftBtn = document.getElementById("toggle-left-btn");
-
-if (toggleLeftBtn && sidebarLeft) {
-  toggleLeftBtn.addEventListener("click", () => {
-    sidebarLeft.classList.toggle("collapsed");
-  });
-}
-
-// TOGGLE BUKA / TUTUP SIDEBAR KANAN (1 Tombol di Header)
 const toggleRightHeaderBtn = document.getElementById("toggle-right-header-btn");
 
-if (toggleRightHeaderBtn && sidebarRight) {
-  toggleRightHeaderBtn.addEventListener("click", () => {
+const mobileBackdrop = document.createElement("div");
+mobileBackdrop.className = "mobile-backdrop";
+document.body.appendChild(mobileBackdrop);
+
+function syncMobileBackdrop() {
+  const leftOpen = sidebarLeft && sidebarLeft.classList.contains("mobile-open");
+  const rightOpen = sidebarRight && sidebarRight.classList.contains("mobile-open");
+  mobileBackdrop.classList.toggle("open", Boolean(leftOpen || rightOpen));
+}
+
+function closeMobileDrawers() {
+  if (sidebarLeft) sidebarLeft.classList.remove("mobile-open");
+  if (sidebarRight) sidebarRight.classList.remove("mobile-open");
+  mobileBackdrop.classList.remove("open");
+}
+
+function toggleLeftSidebar() {
+  if (!sidebarLeft) return;
+  if (window.innerWidth <= 768) {
+    if (sidebarRight) sidebarRight.classList.remove("mobile-open");
+    sidebarLeft.classList.toggle("mobile-open");
+    syncMobileBackdrop();
+  } else {
+    sidebarLeft.classList.toggle("collapsed");
+  }
+}
+
+function toggleRightSidebar() {
+  if (!sidebarRight) return;
+  if (window.innerWidth <= 1024) {
+    if (sidebarLeft) sidebarLeft.classList.remove("mobile-open");
+    sidebarRight.classList.toggle("mobile-open");
+    syncMobileBackdrop();
+  } else {
     sidebarRight.classList.toggle("collapsed");
-  });
+  }
+}
+
+mobileBackdrop.addEventListener("click", closeMobileDrawers);
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 1024) closeMobileDrawers();
+});
+
+if (toggleLeftBtn) {
+  toggleLeftBtn.addEventListener("click", toggleLeftSidebar);
+}
+
+if (toggleRightHeaderBtn) {
+  toggleRightHeaderBtn.addEventListener("click", toggleRightSidebar);
 }
 
 function quickSend(text) {

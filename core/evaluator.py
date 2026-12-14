@@ -302,8 +302,9 @@ def kirim_ke_gemini(client, nama_model, prompt, config, query_terpanggil):
             if "429" in pesan_error and percobaan < 3:
                 match_detik = re.search(r"retryDelay': '(\d+)s'", pesan_error)
                 tunggu = int(match_detik.group(1)) + 2 if match_detik else 20
-                if tunggu > 90:
-                    print(f"  [Kuota Harian 429] Kuota harian model habis (tunggu {tunggu} dtk). Tidak retry.")
+                batas_tunggu = 8 if IS_VERCEL else 90
+                if tunggu > batas_tunggu:
+                    print(f"  [Limit 429] Waktu tunggu {tunggu} dtk melebihi batas ({batas_tunggu} dtk). Tidak retry.")
                     break
                 print(f"  [Limit 429] Menunggu {tunggu} detik sebelum coba ulang ({percobaan}/3)...")
                 time.sleep(tunggu)

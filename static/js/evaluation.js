@@ -40,6 +40,9 @@ const CATEGORY_LABELS = {
 };
 
 function switchMainView(viewName) {
+  if (typeof closeMobileDrawers === "function") {
+    closeMobileDrawers();
+  }
   const showEval = viewName === "eval";
   if (navChatLink) navChatLink.classList.toggle("active", !showEval);
   if (navEvalLink) navEvalLink.classList.toggle("active", showEval);
@@ -74,9 +77,13 @@ if (navEvalLink) {
   });
 }
 
-if (toggleLeftEvalBtn && sidebarLeft) {
+if (toggleLeftEvalBtn) {
   toggleLeftEvalBtn.addEventListener("click", () => {
-    sidebarLeft.classList.toggle("collapsed");
+    if (typeof toggleLeftSidebar === "function") {
+      toggleLeftSidebar();
+    } else if (sidebarLeft) {
+      sidebarLeft.classList.toggle("collapsed");
+    }
   });
 }
 
